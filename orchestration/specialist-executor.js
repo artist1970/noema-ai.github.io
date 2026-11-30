@@ -74,7 +74,7 @@ export class SpecialistExecutor {
 
     if(!eligibility.eligible) {
       return {
-        status:eligibility.reason==="account-required" ? "unavailable" : "blocked",
+        status:["account-required","specialist-unavailable"].includes(eligibility.reason) ? "unavailable" : "blocked",
         output:{
           specialistId,
           reason:eligibility.reason
