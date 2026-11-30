@@ -132,3 +132,19 @@ test("Moirai's broad creative mode distinguishes composing from learning",()=>{
   assert.equal(lesson.status,"handoff");
   assert.equal(lesson.output.brief.mode,"learn");
 });
+
+test("registered unavailable Aurora cannot prepare a handoff",()=>{
+ const ex=new SpecialistExecutor({core});
+ const result=ex.execute({id:"wellness",specialistId:"aurora"},{message:"Breathing guidance",context:{}});
+ assert.equal(result.status,"unavailable");
+ assert.equal(result.output.reason,"specialist-unavailable");
+ assert.equal(result.output.url,undefined);
+});
+test("prototype companion and unknown identities are not executable specialists",()=>{
+ const ex=new SpecialistExecutor({core});
+ for(const specialistId of ["klasaipeer","auren","unknown-fixture"]){
+  const result=ex.execute({id:"fixture",specialistId},{context:{}});
+  assert.equal(result.status,"blocked");
+  assert.equal(result.output.reason,"unknown-specialist");
+ }
+});
