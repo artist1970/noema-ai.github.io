@@ -217,6 +217,7 @@ export function specialistEligible(id,{
 }={}) {
   const s=getSpecialist(id);
   if(!s) return {eligible:false,reason:"unknown-specialist",specialist:null};
+  if(s.state === SPECIALIST_STATES.UNAVAILABLE) return {eligible:false,reason:"specialist-unavailable",specialist:s};
   if(!s.audiences.includes(audience)) return {eligible:false,reason:"audience-restricted",specialist:s};
   if(s.requiresExplicitRequest && !explicitRequest) return {eligible:false,reason:"explicit-request-required",specialist:s};
   if(s.requiresAccount && !accountConnected) return {eligible:false,reason:"account-required",specialist:s};
